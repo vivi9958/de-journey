@@ -13,6 +13,7 @@ mkdir -p "$OUT_DIR"
   echo "Total shipments : $(tail -n +2 "$DATA" | wc -l)"
   echo "Delivered       : $(grep -ic ',delivered,' "$DATA")"
   echo "Lost            : $(grep -ic ',lost,' "$DATA")"
+  echo "RTO             : $(grep -ic ',rto,' "$DATA")"
   echo "Top 3 clients   :"
   tail -n +2 "$DATA" | cut -d, -f2 | sort | uniq -c | sort -rn | head -3
 } > "$OUT"
