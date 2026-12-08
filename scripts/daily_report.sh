@@ -14,6 +14,7 @@ mkdir -p "$OUT_DIR"
   echo "Delivered       : $(grep -ic ',delivered,' "$DATA")"
   echo "Lost            : $(grep -ic ',lost,' "$DATA")"
   echo "RTO             : $(grep -ic ',rto,' "$DATA")"
+  echo "Total COD (Rs)  : $(awk -F, 'NR>1 {s+=$8} END {print s}' "$DATA")"  echo "Total COD (Rs)  : $(awk -F, 'NR>1 {s+=$8} END {print s}' "$DATA")"  echo "Total COD (Rs)  : $(awk -F, 'NR>1 {s+=$8} END {print s}' "$DATA")"
   echo "Top 3 clients   :"
   tail -n +2 "$DATA" | cut -d, -f2 | sort | uniq -c | sort -rn | head -3
 } > "$OUT"
