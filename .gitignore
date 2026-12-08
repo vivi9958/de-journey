@@ -1,0 +1,8 @@
+# data files - never commit data
+*.csv
+# generated output
+reports/
+*.log
+# secrets
+.env
+*.json
