@@ -9,7 +9,7 @@ OUT=$OUT_DIR/report_$TODAY.txt
 mkdir -p "$OUT_DIR"
 
 {
-  echo "===== Daily Shipment Report: $TODAY ====="
+  echo "===== Shipment KPI Report: $TODAY ====="
   echo "Total shipments : $(tail -n +2 "$DATA" | wc -l)"
   echo "Delivered       : $(grep -ic ',delivered,' "$DATA")"
   echo "Lost            : $(grep -ic ',lost,' "$DATA")"
