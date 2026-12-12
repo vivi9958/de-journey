@@ -6,3 +6,4 @@ reports/
 # secrets
 .env
 *.json
+.venv/
