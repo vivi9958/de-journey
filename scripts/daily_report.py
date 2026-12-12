@@ -21,6 +21,9 @@ def main():
     blank_weights = 0
     seen_awb = set()
     duplicate_awbs = 0
+    payment_counts = Counter()
+    weights = []
+    lost_by_client = Counter()
 
     with open(DATA , newline="") as f:
         reader = csv.DictReader(f)
@@ -40,6 +43,14 @@ def main():
                 duplicate_awbs +=1
             else:
                 seen_awb.add(awb)
+            payment_counts[row["payment_mode"]] += 1
+            w = to_float(row["weight_kg"])
+            if w is not None:
+                weights.append(w)
+            if status == "LOST" :
+                lost_by_client[row["client"]] +=1
+
+            
 
         print(f"===== Daily Shipment Report (Python): {date.today()} =====")
         print(f"Total shipments : {total}")
@@ -55,6 +66,13 @@ def main():
     print("Shipments by zone:")
     for zone, n in zone_counts.most_common():
         print(f"  {n:>7} {zone}")
+    print(f"COD  : {payment_counts['COD']}")
+    print(f"PREPAID  :{payment_counts['PREPAID']}")
+    print(f"Valid weights   : {len(weights)}")
+    print(f"Avg weight (kg) : {round(sum(weights) / len(weights), 2)}")
+    print("lost_by_client :")
+    for client , n in lost_by_client.most_common(3):
+        print(f"{n:>7} {client}")
 
 
 if __name__ == "__main__":
