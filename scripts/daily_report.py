@@ -7,7 +7,7 @@ DATA = Path.home() / "de" / "shipments.csv"
 
 def to_float(value):
     try:
-        return float(value)
+        return float(value.replace(",",""))
     except ValueError:
         return None
 
