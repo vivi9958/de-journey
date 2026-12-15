@@ -12,8 +12,7 @@ def test_text_returns_none():
     assert to_float("abc") is None
 
 def test_spaces_around_number():
-    assert to_float("2.5") == 2.5
-
+    assert to_float(" 2.5 ") == 2.5
+    
 def test_number_with_comma():
     assert to_float("1,200") == 1200
-    
