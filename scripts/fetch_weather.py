@@ -4,6 +4,7 @@ import time
 from datetime import date
 from pathlib import Path
 import requests
+import os
 
 URL = "https://api.open-meteo.com/v1/forecast"
 
@@ -14,11 +15,12 @@ CITIES = {
     "Kolkata": (22.57, 88.36),
     "Jaipur": (26.91, 75.79),
 }
-
-OUT_DIR = Path.home() /"de"/"data"/"raw"
+DATA_DIR = Path(os.getenv("DATA_DIR", Path.home() / "de" / "data"))
+OUT_DIR = DATA_DIR / "raw"
+LOG_LEVEL = os.getenv("LOG_LEVEL", "INFO")
 
 logging.basicConfig(
-    level=logging.INFO,
+    level=LOG_LEVEL,
     format = "%(asctime)s %(levelname)-8s %(message)s",
 
 )
@@ -32,6 +34,7 @@ def fetch_city(city,lat,lon,retries=3):
     }
     for attempt in range(1, retries+1):
         try:
+            log.debug("%s:requesting %s with %s",city,URL,params)
             r=requests.get(URL, params=params,timeout=10)
             if r.status_code == 200:
                 return r.json()["current"]
